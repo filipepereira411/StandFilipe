@@ -126,11 +126,7 @@ function desenharSemelhantes(v) {
   const candidatos = viaturas().filter(function (outra) {
     return outra.id !== v.id && (outra.tipo === v.tipo || outra.marca === v.marca);
   }).slice(0, 3);
-  document.getElementById("semelhantes").innerHTML = candidatos.map(cartaoSemelhante).join("");
-}
-
-function preencherFormulario(v) {
-  document.getElementById("contacto-viatura").value = v.marca + " " + v.modelo + " — " + v.versao;
+  document.getElementById("similares").innerHTML = candidatos.map(cartaoSemelhante).join("");
 }
 
 function ligarContacto() {
@@ -174,7 +170,6 @@ function ligarContacto() {
 
     sucesso.hidden = false;
     formulario.reset();
-    preencherFormulario(viaturaAtual);
     mostrarAviso("Pedido de informação registado (demonstração).");
   });
 }
@@ -200,7 +195,6 @@ function mostrarFicha(v) {
   desenharEspecificacoes(v);
   desenharEquipamento(v);
   desenharSemelhantes(v);
-  preencherFormulario(v);
   atualizarFavorito();
 
   document.getElementById("favorito-detalhe").addEventListener("click", function () {
