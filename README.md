@@ -11,7 +11,7 @@ Estrutura base criada e publicada, sem lógica de negócio ainda.
 | O quê | Onde |
 | --- | --- |
 | Site (produção) | https://standfilipe.vercel.app |
-| Repositório | https://github.com/filipepereira411/StandFilipe (privado) |
+| Repositório | https://github.com/filipepereira411/StandFilipe (público) |
 | Projeto Vercel | `flda-2/standfilipe` |
 
 Deploy automático: cada `git push` para `main` publica uma nova versão.
