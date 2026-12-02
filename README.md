@@ -23,7 +23,7 @@ Publicação manual: `vercel deploy --prod`.
 - **Ficha de viatura** com galeria ilustrativa, especificações, equipamento, descrição,
   simulação de mensalidade e formulário de pedido de informação.
 - **Login/logout** com dois perfis:
-  - **Cliente**: favoritos guardados e histórico de pedidos.
+  - **Cliente**: criar conta (registo), favoritos guardados e histórico de pedidos.
   - **Admin**: KPIs do inventário, adicionar/editar/remover viaturas, alternar destaques
     e gerir pedidos.
 - **App Windows (.exe)** com o site embebido e servidor local (sem dependências).
@@ -34,6 +34,9 @@ Publicação manual: `vercel deploy --prod`.
 | --- | --- | --- |
 | Cliente | `cliente` ou `cliente@standfilipe.pt` | `cliente` |
 | Admin | `admin` ou `admin@standfilipe.pt` | `admin` |
+
+Na página de entrada, a aba **Criar conta** permite registar um cliente novo (nome, email
+e palavra-passe). A conta fica guardada no `localStorage` deste browser, tal como a sessão.
 
 > **Aviso de segurança**: não há backend. Contas, sessão, pedidos e alterações ao
 > inventário ficam em `localStorage` do browser (ficheiro do projeto é o mesmo em todos
@@ -46,7 +49,7 @@ Publicação manual: `vercel deploy --prod`.
 StandFilipe/
   index.html          # listagem + busca + filtros
   viatura.html        # ficha de viatura
-  login.html          # entrar (cliente/admin)
+  login.html          # entrar / criar conta (cliente/admin)
   conta.html          # área de cliente
   admin.html          # painel de administração
   css/estilos.css     # estilos

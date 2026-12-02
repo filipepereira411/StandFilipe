@@ -871,6 +871,37 @@ input[type="range"] { width: 100%; accent-color: var(--azul); }
 }
 .auth-caixa h1 { font-size: 1.8rem; letter-spacing: -0.02em; margin-bottom: 0.4rem; }
 .auth-sub { color: var(--tinta-suave); margin-bottom: 1.4rem; }
+.auth-aviso { font-size: 0.8rem; margin: 0; }
+
+.auth-tabs {
+  display: flex;
+  gap: 0.4rem;
+  background: #eef2f7;
+  border-radius: 999px;
+  padding: 0.3rem;
+  margin-bottom: 1.2rem;
+}
+.auth-tab {
+  flex: 1;
+  border: 0;
+  background: none;
+  border-radius: 999px;
+  padding: 0.55rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--tinta-suave);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.auth-tab:hover { color: var(--tinta); }
+.auth-tab.ativo {
+  background: var(--branco);
+  color: var(--tinta);
+  box-shadow: 0 1px 3px rgba(15, 27, 42, 0.12);
+}
+.auth-tab:focus-visible { outline: 2px solid var(--azul-medio); outline-offset: 2px; }
+
 .auth-form { display: flex; flex-direction: column; gap: 1rem; }
 .botao-largo { width: 100%; }
 .auth-lateral {

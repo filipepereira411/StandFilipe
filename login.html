@@ -41,46 +41,79 @@
     <section class="auth-caixa" aria-labelledby="titulo-login">
       <p class="etiqueta-escura">Área reservada</p>
       <h1 id="titulo-login">Entrar no StandFilipe</h1>
-      <p class="auth-sub">Aceda aos seus favoritos e pedidos, ou ao painel de gestão do stand.</p>
+      <p class="auth-sub">Aceda aos seus favoritos e pedidos, ou crie conta para acompanhar tudo.</p>
 
       <div class="sessao-ativa" id="sessao-ativa" hidden></div>
 
-      <form class="auth-form" id="form-login" novalidate>
-        <label class="campo">
-          <span>Utilizador ou email</span>
-          <input type="text" id="login-identificador" autocomplete="username" required autofocus>
-        </label>
-        <label class="campo">
-          <span>Palavra-passe</span>
-          <input type="password" id="login-password" autocomplete="current-password" required>
-        </label>
-        <p class="erro-formulario" id="login-erro" role="alert" hidden></p>
-        <button class="botao botao-primario botao-largo" type="submit">Entrar</button>
-      </form>
+      <div class="auth-tabs" role="tablist" aria-label="Entrar ou criar conta">
+        <button class="auth-tab ativo" type="button" role="tab" id="aba-entrar" aria-selected="true" aria-controls="painel-entrar" data-aba="entrar">Entrar</button>
+        <button class="auth-tab" type="button" role="tab" id="aba-registar" aria-selected="false" aria-controls="painel-registar" data-aba="registar">Criar conta</button>
+      </div>
 
-      <div class="credenciais">
-        <h2>Contas de demonstração</h2>
-        <p>Este site não tem backend: a sessão é guardada no browser e serve apenas para demonstrar os fluxos.</p>
-        <div class="credenciais-linha">
-          <div>
-            <strong>Cliente</strong>
-            <code>cliente / cliente</code>
+      <div id="painel-entrar" role="tabpanel" aria-labelledby="aba-entrar">
+        <form class="auth-form" id="form-login" novalidate>
+          <label class="campo">
+            <span>Utilizador ou email</span>
+            <input type="text" id="login-identificador" autocomplete="username" required autofocus>
+          </label>
+          <label class="campo">
+            <span>Palavra-passe</span>
+            <input type="password" id="login-password" autocomplete="current-password" required>
+          </label>
+          <p class="erro-formulario" id="login-erro" role="alert" hidden></p>
+          <button class="botao botao-primario botao-largo" type="submit">Entrar</button>
+        </form>
+
+        <div class="credenciais">
+          <h2>Contas de demonstração</h2>
+          <p>Este site não tem backend: a sessão é guardada no browser e serve apenas para demonstrar os fluxos.</p>
+          <div class="credenciais-linha">
+            <div>
+              <strong>Cliente</strong>
+              <code>cliente / cliente</code>
+            </div>
+            <button class="botao botao-contorno botao-pequeno" type="button" data-demo="cliente">Usar cliente</button>
           </div>
-          <button class="botao botao-contorno botao-pequeno" type="button" data-demo="cliente">Usar cliente</button>
-        </div>
-        <div class="credenciais-linha">
-          <div>
-            <strong>Administrador</strong>
-            <code>admin / admin</code>
+          <div class="credenciais-linha">
+            <div>
+              <strong>Administrador</strong>
+              <code>admin / admin</code>
+            </div>
+            <button class="botao botao-contorno botao-pequeno" type="button" data-demo="admin">Usar admin</button>
           </div>
-          <button class="botao botao-contorno botao-pequeno" type="button" data-demo="admin">Usar admin</button>
         </div>
+      </div>
+
+      <div id="painel-registar" role="tabpanel" aria-labelledby="aba-registar" hidden>
+        <form class="auth-form" id="form-registo" novalidate>
+          <label class="campo">
+            <span>Nome</span>
+            <input type="text" id="reg-nome" autocomplete="name" maxlength="60" required autofocus>
+          </label>
+          <label class="campo">
+            <span>Email</span>
+            <input type="email" id="reg-email" autocomplete="email" maxlength="120" required>
+          </label>
+          <label class="campo">
+            <span>Palavra-passe</span>
+            <input type="password" id="reg-password" autocomplete="new-password" minlength="3" required>
+          </label>
+          <label class="campo">
+            <span>Repetir palavra-passe</span>
+            <input type="password" id="reg-password2" autocomplete="new-password" minlength="3" required>
+          </label>
+          <p class="erro-formulario" id="registo-erro" role="alert" hidden></p>
+          <p class="sucesso-formulario" id="registo-sucesso" role="status" hidden></p>
+          <button class="botao botao-primario botao-largo" type="submit">Criar conta</button>
+          <p class="auth-sub auth-aviso">Conta de demonstração: os dados ficam guardados apenas neste browser.</p>
+        </form>
       </div>
     </section>
 
     <aside class="auth-lateral">
       <h2>O que pode fazer</h2>
       <ul class="auth-beneficios">
+        <li><strong>Criar conta</strong> em segundos e manter os seus dados neste browser.</li>
         <li><strong>Guardar viaturas</strong> nos favoritos e compará-las mais tarde.</li>
         <li><strong>Pedir informação</strong> e acompanhar os pedidos na sua área.</li>
         <li><strong>Gerir o stand</strong> no painel de admin: inventário, destaques e pedidos.</li>

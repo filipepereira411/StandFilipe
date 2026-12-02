@@ -86,6 +86,42 @@ window.SF = window.SF || {};
     return { ok: true, utilizador: utilizador };
   };
 
+  SF.registar = function (dados) {
+    const nome = String((dados && dados.nome) || "").trim();
+    const email = String((dados && dados.email) || "").trim().toLowerCase();
+    const password = String((dados && dados.password) || "");
+
+    if (nome.length < 2) return { ok: false, erro: "Indique o seu nome (mínimo 2 caracteres)." };
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, erro: "Indique um email válido." };
+    if (password.length < 3) return { ok: false, erro: "A palavra-passe deve ter pelo menos 3 caracteres." };
+
+    const lista = SF.utilizadores();
+    if (lista.some(function (u) { return String(u.email).toLowerCase() === email; })) {
+      return { ok: false, erro: "Já existe uma conta com este email. Tente entrar." };
+    }
+
+    let base = email.split("@")[0].replace(/[^a-z0-9._-]/g, "").slice(0, 24) || "cliente";
+    let id = base;
+    let contador = 2;
+    while (lista.some(function (u) { return String(u.id).toLowerCase() === id; })) {
+      id = base + contador;
+      contador++;
+    }
+
+    const utilizador = {
+      id: id,
+      nome: nome,
+      email: email,
+      password: password,
+      perfil: "cliente",
+      criado: new Date().toISOString()
+    };
+
+    lista.push(utilizador);
+    escrever(CHAVE_UTILIZADORES, lista);
+    return { ok: true, utilizador: utilizador };
+  };
+
   SF.sair = function () {
     try { localStorage.removeItem(CHAVE_SESSAO); } catch (erro) { /* ignorar */ }
   };
