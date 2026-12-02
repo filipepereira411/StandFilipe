@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Painel de administração do StandFilipe: inventário, destaques e pedidos.">
+  <title>Administração — StandFilipe</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/comum.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/dados.js" defer></script>
+  <script src="js/inventario.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</head>
+<body>
+  <a class="salto-conteudo" href="#area">Saltar para o painel</a>
+
+  <header class="cabecalho">
+    <div class="limite cabecalho-interior">
+      <a class="marca" href="index.html" aria-label="StandFilipe, página inicial">
+        <span class="marca-icone" aria-hidden="true">SF</span>
+        <span class="marca-texto">Stand<strong>Filipe</strong></span>
+      </a>
+      <nav class="nav-principal" id="nav-principal" aria-label="Navegação principal">
+        <a href="index.html">Ver site</a>
+        <a href="admin.html" aria-current="page">Inventário</a>
+        <a href="admin.html#pedidos">Pedidos</a>
+      </nav>
+      <div class="acoes-cabecalho">
+        <span class="zona-conta" id="zona-conta"></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="limite area" id="area">
+    <div class="area-cabecalho">
+      <div>
+        <p class="etiqueta-escura">Administração</p>
+        <h1>Painel do stand</h1>
+        <p class="area-sub" id="resumo-admin">A carregar…</p>
+      </div>
+      <button class="botao botao-contorno" type="button" id="botao-sair">Terminar sessão</button>
+    </div>
+
+    <div class="kpis" id="kpis">
+      <article class="kpi"><span class="kpi-rotulo">Viaturas</span><strong id="kpi-viaturas">0</strong></article>
+      <article class="kpi"><span class="kpi-rotulo">Valor do inventário</span><strong id="kpi-valor">0 €</strong></article>
+      <article class="kpi"><span class="kpi-rotulo">Em destaque</span><strong id="kpi-destaques">0</strong></article>
+      <article class="kpi"><span class="kpi-rotulo">Pedidos novos</span><strong id="kpi-pedidos">0</strong></article>
+    </div>
+
+    <section class="painel-seccao" aria-labelledby="titulo-inventario">
+      <div class="painel-cabecalho">
+        <h2 id="titulo-inventario">Inventário</h2>
+        <div class="painel-acoes">
+          <button class="botao botao-contorno botao-pequeno" type="button" id="restaurar-dados">Restaurar demonstração</button>
+          <button class="botao botao-primario botao-pequeno" type="button" id="adicionar-viatura">Adicionar viatura</button>
+        </div>
+      </div>
+      <p class="nota">As alterações ficam guardadas neste browser (localStorage) e aplicam-se ao catálogo e às fichas.</p>
+      <div class="tabela-scroll">
+        <table class="tabela" id="tabela-inventario">
+          <thead>
+            <tr>
+              <th scope="col">Viatura</th>
+              <th scope="col">Ano</th>
+              <th scope="col">Quilómetros</th>
+              <th scope="col">Preço</th>
+              <th scope="col">Destaque</th>
+              <th scope="col">Ações</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="painel-seccao" id="pedidos" aria-labelledby="titulo-pedidos">
+      <div class="painel-cabecalho">
+        <h2 id="titulo-pedidos">Pedidos de informação</h2>
+        <span class="contador" id="contador-pedidos">0</span>
+      </div>
+      <div class="tabela-scroll">
+        <table class="tabela" id="tabela-pedidos">
+          <thead>
+            <tr>
+              <th scope="col">Data</th>
+              <th scope="col">Cliente</th>
+              <th scope="col">Contacto</th>
+              <th scope="col">Viatura</th>
+              <th scope="col">Mensagem</th>
+              <th scope="col">Estado</th>
+              <th scope="col">Ações</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="vazio-tabela" id="pedidos-vazio" hidden>
+        <p>Sem pedidos. Os pedidos enviados nas fichas das viaturas aparecem aqui.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="modal" id="dialogo-viatura" aria-labelledby="titulo-dialogo">
+    <form method="dialog" class="modal-conteudo" id="form-viatura">
+      <div class="modal-cabecalho">
+        <h2 id="titulo-dialogo">Adicionar viatura</h2>
+        <button class="modal-fechar" type="button" id="fechar-dialogo" aria-label="Fechar">×</button>
+      </div>
+
+      <div class="formulario">
+        <div class="formulario-linha">
+          <label class="campo"><span>Marca *</span><input type="text" id="v-marca" required maxlength="40"></label>
+          <label class="campo"><span>Modelo *</span><input type="text" id="v-modelo" required maxlength="40"></label>
+        </div>
+        <label class="campo"><span>Versão</span><input type="text" id="v-versao" maxlength="80"></label>
+        <div class="formulario-linha formulario-trio">
+          <label class="campo"><span>Preço (€) *</span><input type="number" id="v-preco" min="0" step="50" required></label>
+          <label class="campo"><span>Ano *</span><input type="number" id="v-ano" min="1990" max="2030" required></label>
+          <label class="campo"><span>Quilómetros *</span><input type="number" id="v-km" min="0" step="500" required></label>
+        </div>
+        <div class="formulario-linha formulario-trio">
+          <label class="campo">
+            <span>Combustível</span>
+            <select id="v-combustivel">
+              <option>Gasolina</option>
+              <option>Diesel</option>
+              <option>Híbrido</option>
+              <option>Elétrico</option>
+              <option>GPL</option>
+            </select>
+          </label>
+          <label class="campo">
+            <span>Caixa</span>
+            <select id="v-caixa">
+              <option>Manual</option>
+              <option>Automática</option>
+            </select>
+          </label>
+          <label class="campo">
+            <span>Tipo</span>
+            <select id="v-tipo">
+              <option value="citadino">Citadino</option>
+              <option value="suv">SUV</option>
+              <option value="berlina">Berlina</option>
+              <option value="coupe">Coupé</option>
+              <option value="comercial">Comercial</option>
+            </select>
+          </label>
+        </div>
+        <div class="formulario-linha formulario-trio">
+          <label class="campo"><span>Cor</span><input type="text" id="v-cor" maxlength="30" placeholder="Cinzento"></label>
+          <label class="campo"><span>Localidade</span><input type="text" id="v-localidade" maxlength="40" placeholder="Lisboa"></label>
+          <label class="campo"><span>Garantia</span><input type="text" id="v-garantia" maxlength="30" placeholder="18 meses"></label>
+        </div>
+        <label class="campo"><span>Descrição</span><textarea id="v-descricao" rows="3" maxlength="600"></textarea></label>
+        <label class="campo"><span>Equipamento (um por linha)</span><textarea id="v-equipamento" rows="4" placeholder="Ar condicionado&#10;Câmara traseira"></textarea></label>
+        <label class="interruptor"><input type="checkbox" id="v-destaque"> <span>Mostrar em destaque</span></label>
+        <p class="erro-formulario" id="erro-viatura" role="alert" hidden></p>
+      </div>
+
+      <div class="modal-acoes">
+        <button class="botao botao-contorno" type="button" id="cancelar-dialogo">Cancelar</button>
+        <button class="botao botao-primario" type="submit" id="guardar-viatura">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="rodape">
+    <div class="limite rodape-base">
+      <p>© <span id="ano">2026</span> StandFilipe. Projeto de demonstração.</p>
+      <p>Painel local · sem backend</p>
+    </div>
+  </footer>
+
+  <div id="avisos" role="status" aria-live="polite"></div>
+</body>
+</html>

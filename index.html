@@ -3,47 +3,248 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="StandFilipe — stand virtual de viaturas.">
-  <title>StandFilipe — stand virtual</title>
-  <link rel="stylesheet" href="css/styles.css">
-  <script src="js/main.js" defer></script>
+  <meta name="description" content="StandFilipe — viaturas usadas selecionadas, com garantia e financiamento. Pesquise por marca, preço, ano e combustível.">
+  <title>StandFilipe — viaturas usadas e semi-novas</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/comum.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/dados.js" defer></script>
+  <script src="js/inventario.js" defer></script>
+  <script src="js/app.js" defer></script>
 </head>
 <body>
+  <a class="salto-conteudo" href="#resultados">Saltar para os resultados</a>
+
+  <div class="barra-topo">
+    <div class="limite">
+      <span>StandFilipe — Stand virtual</span>
+      <span class="barra-topo-contactos">
+        <a href="tel:+351928037083">+351 928 037 083</a>
+        <span aria-hidden="true">·</span>
+        <a href="mailto:filipepereira8708311@hotmail.com">filipepereira8708311@hotmail.com</a>
+      </span>
+    </div>
+  </div>
+
   <header class="cabecalho">
-    <a class="marca" href="index.html">Stand<span>Filipe</span></a>
-    <nav>
-      <a href="#viaturas">Viaturas</a>
-      <a href="#contactos">Contactos</a>
-    </nav>
+    <div class="limite cabecalho-interior">
+      <a class="marca" href="index.html" aria-label="StandFilipe, página inicial">
+        <span class="marca-icone" aria-hidden="true">SF</span>
+        <span class="marca-texto">Stand<strong>Filipe</strong></span>
+      </a>
+
+      <button class="botao-menu" id="abrir-menu" type="button" aria-expanded="false" aria-controls="nav-principal">
+        <span aria-hidden="true">☰</span> Menu
+      </button>
+
+      <nav class="nav-principal" id="nav-principal" aria-label="Navegação principal">
+        <a href="index.html" aria-current="page">Comprar</a>
+        <a href="index.html?combustivel=Elétrico">Elétricos</a>
+        <a href="index.html?tipo=comercial">Comerciais</a>
+        <a href="#vender">Vender a minha viatura</a>
+        <a href="#contactos">Contactos</a>
+      </nav>
+
+      <div class="acoes-cabecalho">
+        <a class="acao-favoritos" href="index.html?favoritos=1" title="Ver favoritos">
+          <span aria-hidden="true">♥</span>
+          <span class="acao-favoritos-texto">Favoritos</span>
+          <span class="contador" data-contador-favoritos>0</span>
+        </a>
+        <span class="zona-conta" id="zona-conta"></span>
+        <a class="botao botao-vermelho" href="#vender">Vender</a>
+      </div>
+    </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <h1>Viaturas selecionadas, sem complicações.</h1>
-      <p>Stand virtual do Filipe. Espaço em preparação — em breve a lista de viaturas,
-        fotografias, detalhes e contactos diretos.</p>
-    </section>
+  <section class="hero" aria-labelledby="titulo-hero">
+    <div class="limite hero-interior">
+      <div class="hero-texto">
+        <p class="etiqueta">Stand virtual</p>
+        <h1 id="titulo-hero">Encontre a viatura certa,<br>sem sair de casa.</h1>
+        <p class="hero-sub">Viaturas usadas e semi-novas selecionadas, com garantia, financiamento e retoma. Fale connosco e marque uma visita.</p>
+      </div>
 
-    <section id="viaturas">
-      <div class="grelha" id="lista-viaturas">
-        <article class="cartao">
-          <h2>Em preparação</h2>
-          <p>As viaturas disponíveis aparecerão aqui.</p>
-        </article>
-        <article class="cartao">
-          <h2>Fotografias</h2>
-          <p>Galeria por viatura, com detalhes e estado.</p>
-        </article>
-        <article class="cartao">
-          <h2>Contacto direto</h2>
-          <p>Pedidos de informação e marcação de visita.</p>
-        </article>
+      <form class="painel-busca" id="form-busca" role="search" aria-label="Pesquisar viaturas">
+        <div class="separadores" role="tablist" aria-label="Tipo de viatura">
+          <button type="button" class="separador ativo" role="tab" aria-selected="true" data-tipo="">Todas</button>
+          <button type="button" class="separador" role="tab" aria-selected="false" data-tipo="citadino">Citadinos</button>
+          <button type="button" class="separador" role="tab" aria-selected="false" data-tipo="suv">SUV</button>
+          <button type="button" class="separador" role="tab" aria-selected="false" data-tipo="berlina">Berlinas</button>
+          <button type="button" class="separador" role="tab" aria-selected="false" data-tipo="coupe">Coupés</button>
+          <button type="button" class="separador" role="tab" aria-selected="false" data-tipo="comercial">Comerciais</button>
+        </div>
+
+        <div class="campos-busca">
+          <label class="campo">
+            <span>Marca</span>
+            <select id="marca" name="marca">
+              <option value="">Todas as marcas</option>
+            </select>
+          </label>
+
+          <label class="campo campo-largo">
+            <span>Modelo, versão ou palavra-chave</span>
+            <input type="search" id="pesquisa" name="q" placeholder="Ex.: Clio, híbrido, automática" autocomplete="off">
+          </label>
+
+          <label class="campo">
+            <span>Preço até</span>
+            <select id="preco-max" name="preco">
+              <option value="">Sem limite</option>
+              <option value="15000">15 000 €</option>
+              <option value="20000">20 000 €</option>
+              <option value="25000">25 000 €</option>
+              <option value="30000">30 000 €</option>
+              <option value="40000">40 000 €</option>
+              <option value="60000">60 000 €</option>
+            </select>
+          </label>
+
+          <label class="campo">
+            <span>Ano desde</span>
+            <select id="ano-min" name="ano">
+              <option value="">Qualquer ano</option>
+            </select>
+          </label>
+
+          <label class="campo">
+            <span>Combustível</span>
+            <select id="combustivel" name="combustivel">
+              <option value="">Todos</option>
+            </select>
+          </label>
+
+          <button class="botao botao-primario botao-busca" type="submit">
+            Ver <span id="contador-busca">0</span> viaturas
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <main class="limite conteudo" id="resultados">
+    <aside class="filtros" id="filtros" aria-label="Filtros">
+      <div class="filtros-cabecalho">
+        <h2>Filtros</h2>
+        <button class="ligacao" id="limpar-filtros" type="button">Limpar</button>
+      </div>
+
+      <fieldset class="grupo-filtro">
+        <legend>Combustível</legend>
+        <div id="filtro-combustivel" class="lista-opcoes"></div>
+      </fieldset>
+
+      <fieldset class="grupo-filtro">
+        <legend>Caixa</legend>
+        <div id="filtro-caixa" class="lista-opcoes"></div>
+      </fieldset>
+
+      <fieldset class="grupo-filtro">
+        <legend>Preço (€)</legend>
+        <div class="duplo">
+          <label class="campo">
+            <span>Mínimo</span>
+            <input type="number" id="f-preco-min" min="0" step="500" placeholder="0" inputmode="numeric">
+          </label>
+          <label class="campo">
+            <span>Máximo</span>
+            <input type="number" id="f-preco-max" min="0" step="500" placeholder="200 000" inputmode="numeric">
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="grupo-filtro">
+        <legend>Ano mínimo</legend>
+        <input type="range" id="f-ano" min="2015" max="2024" step="1" value="2015" aria-describedby="f-ano-valor">
+        <p class="valor-intervalo" id="f-ano-valor">2015 ou mais recente</p>
+      </fieldset>
+
+      <fieldset class="grupo-filtro">
+        <legend>Quilómetros máximos</legend>
+        <input type="range" id="f-km" min="10000" max="250000" step="5000" value="250000" aria-describedby="f-km-valor">
+        <p class="valor-intervalo" id="f-km-valor">Até 250 000 km</p>
+      </fieldset>
+
+      <label class="interruptor">
+        <input type="checkbox" id="f-favoritos">
+        <span>Mostrar apenas favoritos</span>
+      </label>
+
+      <p class="nota-filtros">Imagens ilustrativas. Confirme sempre o equipamento e o estado da viatura connosco.</p>
+    </aside>
+
+    <section class="resultados" aria-labelledby="titulo-resultados">
+      <div class="barra-resultados">
+        <div>
+          <h2 id="titulo-resultados" class="titulo-resultados">Viaturas disponíveis</h2>
+          <p class="resumo" id="resumo">A carregar…</p>
+        </div>
+        <div class="barra-resultados-acoes">
+          <button class="botao botao-contorno so-movel" id="abrir-filtros" type="button">Filtros</button>
+          <label class="campo campo-ordenar">
+            <span>Ordenar por</span>
+            <select id="ordem">
+              <option value="destaque">Destaque</option>
+              <option value="preco-asc">Preço: mais baixo</option>
+              <option value="preco-desc">Preço: mais alto</option>
+              <option value="ano-desc">Mais recente</option>
+              <option value="km-asc">Menos quilómetros</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="grelha-viaturas" id="lista" aria-live="polite"></div>
+
+      <div class="vazio" id="vazio" hidden>
+        <h3>Sem viaturas para estes filtros</h3>
+        <p>Experimente alargar o preço, o ano ou remover o filtro de combustível.</p>
+        <button class="botao botao-primario" type="button" id="vazio-limpar">Limpar filtros</button>
       </div>
     </section>
   </main>
 
-  <footer id="contactos">
-    <p>&copy; <span id="ano">2026</span> StandFilipe</p>
+  <section class="faixa-vender" id="vender">
+    <div class="limite faixa-vender-interior">
+      <div>
+        <h2>Quer vender a sua viatura?</h2>
+        <p>Avaliamos, tratamos da documentação e garantimos o pagamento seguro. Retoma possível na compra de outra viatura.</p>
+      </div>
+      <a class="botao botao-vermelho" href="mailto:filipepereira8708311@hotmail.com?subject=Quero%20vender%20a%20minha%20viatura">Pedir avaliação</a>
+    </div>
+  </section>
+
+  <footer class="rodape" id="contactos">
+    <div class="limite rodape-interior">
+      <div>
+        <p class="marca marca-rodape"><span class="marca-icone" aria-hidden="true">SF</span> Stand<strong>Filipe</strong></p>
+        <p class="rodape-texto">Stand virtual de viaturas usadas e semi-novas. Atendimento por marcação.</p>
+      </div>
+      <div>
+        <h3>Contactos</h3>
+        <ul class="rodape-lista">
+          <li><a href="tel:+351928037083">+351 928 037 083</a></li>
+          <li><a href="mailto:filipepereira8708311@hotmail.com">filipepereira8708311@hotmail.com</a></li>
+          <li>Segunda a sábado, 9h–19h</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Links</h3>
+        <ul class="rodape-lista">
+          <li><a href="index.html">Comprar</a></li>
+          <li><a href="index.html?favoritos=1">Favoritos</a></li>
+          <li><a href="download/StandFilipe.exe" download>Descarregar app Windows (.exe)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="limite rodape-base">
+      <p>© <span id="ano">2026</span> StandFilipe. Projeto de demonstração.</p>
+      <p>Imagens ilustrativas · Preços com IVA incluído</p>
+    </div>
   </footer>
+
+  <div id="avisos" role="status" aria-live="polite"></div>
 </body>
 </html>

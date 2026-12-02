@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Entrar na área de cliente ou no painel de administração do StandFilipe.">
+  <title>Entrar — StandFilipe</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/comum.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/login.js" defer></script>
+</head>
+<body>
+  <a class="salto-conteudo" href="#login">Saltar para o formulário</a>
+
+  <header class="cabecalho">
+    <div class="limite cabecalho-interior">
+      <a class="marca" href="index.html" aria-label="StandFilipe, página inicial">
+        <span class="marca-icone" aria-hidden="true">SF</span>
+        <span class="marca-texto">Stand<strong>Filipe</strong></span>
+      </a>
+      <nav class="nav-principal" id="nav-principal" aria-label="Navegação principal">
+        <a href="index.html">Comprar</a>
+        <a href="index.html?combustivel=Elétrico">Elétricos</a>
+        <a href="index.html?tipo=comercial">Comerciais</a>
+        <a href="index.html#vender">Vender a minha viatura</a>
+      </nav>
+      <div class="acoes-cabecalho">
+        <a class="acao-favoritos" href="index.html?favoritos=1" title="Ver favoritos">
+          <span aria-hidden="true">♥</span>
+          <span class="acao-favoritos-texto">Favoritos</span>
+          <span class="contador" data-contador-favoritos>0</span>
+        </a>
+        <span class="zona-conta" id="zona-conta"></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="limite pagina-auth" id="login">
+    <section class="auth-caixa" aria-labelledby="titulo-login">
+      <p class="etiqueta-escura">Área reservada</p>
+      <h1 id="titulo-login">Entrar no StandFilipe</h1>
+      <p class="auth-sub">Aceda aos seus favoritos e pedidos, ou ao painel de gestão do stand.</p>
+
+      <div class="sessao-ativa" id="sessao-ativa" hidden></div>
+
+      <form class="auth-form" id="form-login" novalidate>
+        <label class="campo">
+          <span>Utilizador ou email</span>
+          <input type="text" id="login-identificador" autocomplete="username" required autofocus>
+        </label>
+        <label class="campo">
+          <span>Palavra-passe</span>
+          <input type="password" id="login-password" autocomplete="current-password" required>
+        </label>
+        <p class="erro-formulario" id="login-erro" role="alert" hidden></p>
+        <button class="botao botao-primario botao-largo" type="submit">Entrar</button>
+      </form>
+
+      <div class="credenciais">
+        <h2>Contas de demonstração</h2>
+        <p>Este site não tem backend: a sessão é guardada no browser e serve apenas para demonstrar os fluxos.</p>
+        <div class="credenciais-linha">
+          <div>
+            <strong>Cliente</strong>
+            <code>cliente / cliente</code>
+          </div>
+          <button class="botao botao-contorno botao-pequeno" type="button" data-demo="cliente">Usar cliente</button>
+        </div>
+        <div class="credenciais-linha">
+          <div>
+            <strong>Administrador</strong>
+            <code>admin / admin</code>
+          </div>
+          <button class="botao botao-contorno botao-pequeno" type="button" data-demo="admin">Usar admin</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="auth-lateral">
+      <h2>O que pode fazer</h2>
+      <ul class="auth-beneficios">
+        <li><strong>Guardar viaturas</strong> nos favoritos e compará-las mais tarde.</li>
+        <li><strong>Pedir informação</strong> e acompanhar os pedidos na sua área.</li>
+        <li><strong>Gerir o stand</strong> no painel de admin: inventário, destaques e pedidos.</li>
+      </ul>
+      <p class="auth-voltar"><a href="index.html">← Voltar às viaturas</a></p>
+    </aside>
+  </main>
+
+  <footer class="rodape">
+    <div class="limite rodape-base">
+      <p>© <span id="ano">2026</span> StandFilipe. Projeto de demonstração.</p>
+      <p>Sem backend · dados no browser</p>
+    </div>
+  </footer>
+
+  <div id="avisos" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Área de cliente do StandFilipe: favoritos e pedidos de informação.">
+  <title>A minha área — StandFilipe</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/comum.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/dados.js" defer></script>
+  <script src="js/inventario.js" defer></script>
+  <script src="js/conta.js" defer></script>
+</head>
+<body>
+  <a class="salto-conteudo" href="#area">Saltar para a área de cliente</a>
+
+  <header class="cabecalho">
+    <div class="limite cabecalho-interior">
+      <a class="marca" href="index.html" aria-label="StandFilipe, página inicial">
+        <span class="marca-icone" aria-hidden="true">SF</span>
+        <span class="marca-texto">Stand<strong>Filipe</strong></span>
+      </a>
+      <nav class="nav-principal" id="nav-principal" aria-label="Navegação principal">
+        <a href="index.html">Comprar</a>
+        <a href="conta.html#favoritos">Favoritos</a>
+        <a href="conta.html#pedidos">Pedidos</a>
+        <a href="index.html#vender">Vender a minha viatura</a>
+      </nav>
+      <div class="acoes-cabecalho">
+        <a class="acao-favoritos" href="index.html?favoritos=1" title="Ver favoritos">
+          <span aria-hidden="true">♥</span>
+          <span class="acao-favoritos-texto">Favoritos</span>
+          <span class="contador" data-contador-favoritos>0</span>
+        </a>
+        <span class="zona-conta" id="zona-conta"></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="limite area" id="area">
+    <div class="area-cabecalho">
+      <div>
+        <p class="etiqueta-escura">Área de cliente</p>
+        <h1>Olá, <span id="nome-cliente">cliente</span></h1>
+        <p class="area-sub" id="resumo-cliente">A carregar…</p>
+      </div>
+      <button class="botao botao-contorno" type="button" id="botao-sair">Terminar sessão</button>
+    </div>
+
+    <section class="painel-seccao" id="favoritos" aria-labelledby="titulo-favoritos">
+      <div class="painel-cabecalho">
+        <h2 id="titulo-favoritos">Favoritos</h2>
+        <a class="ligacao" href="index.html">Ver catálogo</a>
+      </div>
+      <div class="grelha-viaturas" id="favoritos-lista"></div>
+      <div class="vazio-tabela" id="favoritos-vazio" hidden>
+        <p>Ainda não guardou nenhuma viatura. Use o coração nos anúncios para as juntar aqui.</p>
+        <a class="botao botao-primario botao-pequeno" href="index.html">Ver viaturas</a>
+      </div>
+    </section>
+
+    <section class="painel-seccao" id="pedidos" aria-labelledby="titulo-pedidos">
+      <div class="painel-cabecalho">
+        <h2 id="titulo-pedidos">Pedidos de informação</h2>
+        <span class="contador" id="contador-pedidos">0</span>
+      </div>
+      <div class="tabela-scroll">
+        <table class="tabela" id="tabela-pedidos">
+          <thead>
+            <tr>
+              <th scope="col">Data</th>
+              <th scope="col">Viatura</th>
+              <th scope="col">Mensagem</th>
+              <th scope="col">Estado</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="vazio-tabela" id="pedidos-vazio" hidden>
+        <p>Ainda não enviou pedidos. Abra uma viatura e use o formulário “Pedir informação”.</p>
+      </div>
+    </section>
+
+    <section class="painel-seccao" aria-labelledby="titulo-conta">
+      <div class="painel-cabecalho">
+        <h2 id="titulo-conta">Dados da conta</h2>
+      </div>
+      <dl class="lista-especificacoes lista-conta" id="dados-conta"></dl>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="limite rodape-base">
+      <p>© <span id="ano">2026</span> StandFilipe. Projeto de demonstração.</p>
+      <p>Sessão local · sem backend</p>
+    </div>
+  </footer>
+
+  <div id="avisos" role="status" aria-live="polite"></div>
+</body>
+</html>

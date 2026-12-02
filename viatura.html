@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Detalhe da viatura no StandFilipe.">
+  <title>Viatura — StandFilipe</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/comum.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/dados.js" defer></script>
+  <script src="js/inventario.js" defer></script>
+  <script src="js/viatura.js" defer></script>
+</head>
+<body>
+  <a class="salto-conteudo" href="#ficha">Saltar para a ficha</a>
+
+  <div class="barra-topo">
+    <div class="limite">
+      <span>StandFilipe — Stand virtual</span>
+      <span class="barra-topo-contactos">
+        <a href="tel:+351928037083">+351 928 037 083</a>
+        <span aria-hidden="true">·</span>
+        <a href="mailto:filipepereira8708311@hotmail.com">filipepereira8708311@hotmail.com</a>
+      </span>
+    </div>
+  </div>
+
+  <header class="cabecalho">
+    <div class="limite cabecalho-interior">
+      <a class="marca" href="index.html" aria-label="StandFilipe, página inicial">
+        <span class="marca-icone" aria-hidden="true">SF</span>
+        <span class="marca-texto">Stand<strong>Filipe</strong></span>
+      </a>
+
+      <button class="botao-menu" id="abrir-menu" type="button" aria-expanded="false" aria-controls="nav-principal">
+        <span aria-hidden="true">☰</span> Menu
+      </button>
+
+      <nav class="nav-principal" id="nav-principal" aria-label="Navegação principal">
+        <a href="index.html">Comprar</a>
+        <a href="index.html?combustivel=Elétrico">Elétricos</a>
+        <a href="index.html?tipo=comercial">Comerciais</a>
+        <a href="index.html#vender">Vender a minha viatura</a>
+        <a href="#contacto">Contactos</a>
+      </nav>
+
+      <div class="acoes-cabecalho">
+        <a class="acao-favoritos" href="index.html?favoritos=1" title="Ver favoritos">
+          <span aria-hidden="true">♥</span>
+          <span class="acao-favoritos-texto">Favoritos</span>
+          <span class="contador" data-contador-favoritos>0</span>
+        </a>
+        <span class="zona-conta" id="zona-conta"></span>
+        <a class="botao botao-vermelho" href="index.html#vender">Vender</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="limite ficha" id="ficha">
+    <nav class="migalhas" aria-label="Percurso">
+      <a href="index.html">Início</a>
+      <span aria-hidden="true">›</span>
+      <a href="index.html" id="migalha-marca">Viaturas</a>
+      <span aria-hidden="true">›</span>
+      <span id="migalha-viatura">Viatura</span>
+    </nav>
+
+    <div id="ficha-conteudo" hidden>
+      <div class="ficha-topo">
+        <div class="galeria">
+          <div class="galeria-principal vista-0" id="galeria-principal"></div>
+          <div class="galeria-miniaturas" id="galeria-miniaturas" role="group" aria-label="Vistas da viatura"></div>
+          <p class="nota-galeria">Imagem ilustrativa do modelo. Fotografias reais disponíveis por pedido.</p>
+        </div>
+
+        <aside class="ficha-compra" aria-labelledby="titulo-viatura">
+          <p class="ficha-selo" id="selo-viatura"></p>
+          <h1 id="titulo-viatura">Viatura</h1>
+          <p class="ficha-versao" id="versao-viatura"></p>
+          <p class="ficha-preco" id="preco-viatura"></p>
+          <p class="ficha-mensalidade" id="mensalidade-viatura"></p>
+
+          <ul class="ficha-dados" id="dados-viatura"></ul>
+
+          <div class="ficha-acoes">
+            <button class="botao botao-contorno botao-favorito-ficha" id="favorito-detalhe" type="button" aria-pressed="false">
+              <span aria-hidden="true">♥</span> <span id="texto-favorito">Guardar</span>
+            </button>
+            <a class="botao botao-primario" href="#contacto">Pedir informação</a>
+          </div>
+
+          <ul class="ficha-garantias">
+            <li>Garantia incluída</li>
+            <li>Financiamento até 96 meses</li>
+            <li>Retoma da viatura atual</li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="ficha-corpo">
+        <section class="bloco-ficha" aria-labelledby="titulo-especificacoes">
+          <h2 id="titulo-especificacoes">Especificações</h2>
+          <dl class="lista-especificacoes" id="especificacoes"></dl>
+        </section>
+
+        <section class="bloco-ficha" aria-labelledby="titulo-equipamento">
+          <h2 id="titulo-equipamento">Equipamento</h2>
+          <ul class="lista-equipamento" id="equipamento"></ul>
+        </section>
+
+        <section class="bloco-ficha" aria-labelledby="titulo-descricao">
+          <h2 id="titulo-descricao">Descrição</h2>
+          <p id="descricao"></p>
+        </section>
+
+        <section class="bloco-ficha bloco-contacto" id="contacto" aria-labelledby="titulo-contacto">
+          <h2 id="titulo-contacto">Pedir informação</h2>
+          <p class="nota">Este formulário é uma demonstração: os dados não são enviados para nenhum servidor.</p>
+          <form class="formulario" id="form-contacto" novalidate>
+            <div class="formulario-linha">
+              <label class="campo">
+                <span>Nome *</span>
+                <input type="text" name="nome" id="contacto-nome" autocomplete="name" required minlength="2">
+              </label>
+              <label class="campo">
+                <span>Email *</span>
+                <input type="email" name="email" id="contacto-email" autocomplete="email" required>
+              </label>
+            </div>
+            <div class="formulario-linha">
+              <label class="campo">
+                <span>Telefone</span>
+                <input type="tel" name="telefone" id="contacto-telefone" autocomplete="tel" inputmode="tel">
+              </label>
+              <label class="campo">
+                <span>Viatura</span>
+                <input type="text" name="viatura" id="contacto-viatura" readonly>
+              </label>
+            </div>
+            <label class="campo">
+              <span>Mensagem *</span>
+              <textarea name="mensagem" id="contacto-mensagem" rows="4" required minlength="10"></textarea>
+            </label>
+            <label class="interruptor">
+              <input type="checkbox" id="contacto-consentimento" required>
+              <span>Aceito ser contactado pelo StandFilipe sobre esta viatura. *</span>
+            </label>
+            <p class="erro-formulario" id="erro-formulario" role="alert" hidden></p>
+            <button class="botao botao-primario" type="submit">Enviar pedido</button>
+            <p class="sucesso-formulario" id="sucesso-formulario" role="status" hidden>Pedido registado. Entraríamos em contacto em breve (demonstração).</p>
+          </form>
+        </section>
+      </div>
+
+      <section class="semelhantes" aria-labelledby="titulo-semelhantes">
+        <h2 id="titulo-semelhantes">Viaturas semelhantes</h2>
+        <div class="grelha-viaturas" id="similares"></div>
+      </section>
+    </div>
+
+    <div class="vazio" id="nao-encontrada" hidden>
+      <h2>Viatura não encontrada</h2>
+      <p>O anúncio pode ter sido vendido ou o endereço está incompleto.</p>
+      <a class="botao botao-primario" href="index.html">Ver todas as viaturas</a>
+    </div>
+  </main>
+
+  <footer class="rodape" id="contactos">
+    <div class="limite rodape-interior">
+      <div>
+        <p class="marca marca-rodape"><span class="marca-icone" aria-hidden="true">SF</span> Stand<strong>Filipe</strong></p>
+        <p class="rodape-texto">Stand virtual de viaturas usadas e semi-novas. Atendimento por marcação.</p>
+      </div>
+      <div>
+        <h3>Contactos</h3>
+        <ul class="rodape-lista">
+          <li><a href="tel:+351928037083">+351 928 037 083</a></li>
+          <li><a href="mailto:filipepereira8708311@hotmail.com">filipepereira8708311@hotmail.com</a></li>
+          <li>Segunda a sábado, 9h–19h</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Links</h3>
+        <ul class="rodape-lista">
+          <li><a href="index.html">Comprar</a></li>
+          <li><a href="index.html?favoritos=1">Favoritos</a></li>
+          <li><a href="download/StandFilipe.exe" download>Descarregar app Windows (.exe)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="limite rodape-base">
+      <p>© <span id="ano">2026</span> StandFilipe. Projeto de demonstração.</p>
+      <p>Imagens ilustrativas · Preços com IVA incluído</p>
+    </div>
+  </footer>
+
+  <div id="avisos" role="status" aria-live="polite"></div>
+</body>
+</html>
