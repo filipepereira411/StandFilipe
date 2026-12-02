@@ -4,7 +4,18 @@ Stand virtual (vitrina de viaturas) do Filipe.
 
 ## Estado
 
-Espaço reservado. Estrutura base criada, sem lógica de negócio ainda.
+Estrutura base criada e publicada, sem lógica de negócio ainda.
+
+## Ligações
+
+| O quê | Onde |
+| --- | --- |
+| Site (produção) | https://standfilipe.vercel.app |
+| Repositório | https://github.com/filipepereira411/StandFilipe (privado) |
+| Projeto Vercel | `flda-2/standfilipe` |
+
+Deploy automático: cada `git push` para `main` publica uma nova versão.
+Publicação manual: `vercel deploy --prod`.
 
 ## Estrutura
 
