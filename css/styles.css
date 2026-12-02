@@ -1,0 +1,99 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --fundo: #0f1115;
+  --superficie: #171a21;
+  --texto: #e8eaed;
+  --texto-suave: #9aa3ad;
+  --destaque: #e63946;
+  --borda: #262b35;
+  --raio: 12px;
+}
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.5;
+}
+
+a { color: inherit; }
+
+.cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--borda);
+  background: var(--superficie);
+}
+
+.marca {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.marca span { color: var(--destaque); }
+
+nav a {
+  margin-left: 1.25rem;
+  color: var(--texto-suave);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+nav a:hover { color: var(--texto); }
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+.hero h1 {
+  font-size: clamp(1.8rem, 4vw, 2.75rem);
+  margin: 0 0 0.5rem;
+}
+
+.hero p {
+  color: var(--texto-suave);
+  max-width: 60ch;
+  margin: 0 0 2rem;
+}
+
+.grelha {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.cartao {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 1.25rem;
+}
+
+.cartao h2 {
+  font-size: 1rem;
+  margin: 0 0 0.35rem;
+}
+
+.cartao p {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+footer {
+  padding: 2rem 1.5rem;
+  text-align: center;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--borda);
+}
